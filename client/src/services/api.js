@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { demoAdapter, isDemoMode } from './demoAdapter';
 
 const getBaseUrl = () => {
   const configured = import.meta.env.VITE_API_URL?.trim();
@@ -19,7 +20,8 @@ const api = axios.create({
   baseURL: getBaseUrl(),
   headers: {
     'Content-Type': 'application/json'
-  }
+  },
+  ...(isDemoMode() ? { adapter: demoAdapter } : {})
 });
 
 // Intercept requests and attach JWT if present

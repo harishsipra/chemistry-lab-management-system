@@ -16,6 +16,7 @@ import {
   BellRing
 } from 'lucide-react';
 import api from '../services/api';
+import { isDemoMode } from '../services/demoAdapter';
 import { useAuth } from '../context/AuthContext';
 import Toast from '../components/Toast';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -61,6 +62,10 @@ const LiveClassroomPage = () => {
 
   // Initialize socket connection (with automatic REST fallback when serverless / Socket.IO unavailable)
   useEffect(() => {
+    if (isDemoMode()) {
+      setSocketConnected(false);
+      return undefined;
+    }
     const configuredApi = import.meta.env.VITE_API_URL?.replace(/\/+$/, '').replace(/\/api$/, '');
     const socketUrl =
       configuredApi ||
