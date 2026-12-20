@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="phGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="14%" stop-color="#ea580c"/>
+      <stop offset="28%" stop-color="#f59e0b"/>
+      <stop offset="42%" stop-color="#eab308"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="64%" stop-color="#06b6d4"/>
+      <stop offset="78%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <text x="400" y="54" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="800">pH Scale &amp; Universal Indicator Spectrum</text>
+  <text x="400" y="82" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">pH = -log10[H+]  |  Acidic (&lt; 7)  •  Neutral (7)  •  Alkaline (&gt; 7)</text>
+  <rect x="60" y="135" width="680" height="58" rx="12" fill="url(#phGrad)" stroke="#334155" stroke-width="2"/>
+  <g fill="#f8fafc" font-family="monospace" font-size="14" font-weight="700" text-anchor="middle">
+    <text x="84" y="170">0</text><text x="132" y="170">1</text><text x="180" y="170">2</text><text x="229" y="170">3</text><text x="278" y="170">4</text><text x="326" y="170">5</text><text x="375" y="170">6</text><text x="424" y="170">7</text><text x="472" y="170">8</text><text x="521" y="170">9</text><text x="570" y="170">10</text><text x="618" y="170">11</text><text x="667" y="170">12</text><text x="716" y="170">14</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="13" fill="#cbd5e1">
+    <rect x="60" y="235" width="205" height="145" rx="10" fill="rgba(220,38,38,0.12)" stroke="#ef4444" stroke-opacity="0.4"/>
+    <text x="162" y="264" text-anchor="middle" fill="#fca5a5" font-weight="800">STRONG ACIDIC (pH 0 - 3)</text>
+    <text x="80" y="294">• 1M HCl / H2SO4 (~pH 0.0)</text>
+    <text x="80" y="320">• Methyl Orange: Red</text>
+    <text x="80" y="346">• Phenolphthalein: Colorless</text>
+
+    <rect x="297" y="235" width="205" height="145" rx="10" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-opacity="0.4"/>
+    <text x="400" y="264" text-anchor="middle" fill="#6ee7b7" font-weight="800">NEUTRAL ZONE (pH 7.0)</text>
+    <text x="317" y="294">• Deionized H2O (25 °C)</text>
+    <text x="317" y="320">• Bromothymol Blue: Green</text>
+    <text x="317" y="346">• [H+] = [OH-] = 10^-7 M</text>
+
+    <rect x="535" y="235" width="205" height="145" rx="10" fill="rgba(124,58,237,0.14)" stroke="#8b5cf6" stroke-opacity="0.4"/>
+    <text x="637" y="264" text-anchor="middle" fill="#c4b5fd" font-weight="800">ALKALINE (pH 8.2 - 14)</text>
+    <text x="555" y="294">• NH4OH (~11) / NaOH (14)</text>
+    <text x="555" y="320">• Phenolphthalein: Pink</text>
+    <text x="555" y="346">• Universal Ind.: Blue/Violet</text>
+  </g>
+</svg>
