@@ -371,8 +371,15 @@ export const demoAdapter = async (config) => {
   if (method === 'get' && path === '/resources') {
     let list = [...db.learningResources];
     if (params.category && params.category !== 'All') list = list.filter((r) => r.category === params.category);
-    if (params.type && params.type !== 'All') list = list.filter((r) => r.type === params.type);
-    list = list.filter((r) => matchesSearch(r, ['title', 'description', 'category'], params.search));
+    const reqType = params.resourceType || params.type;
+    if (reqType && reqType !== 'All') {
+      if (reqType === 'youtube') {
+        list = list.filter((r) => /youtube|youtu\.be/i.test(String(r.fileUrl || '')) || (r.tags || []).includes('youtube'));
+      } else {
+        list = list.filter((r) => r.resourceType === reqType || r.type === reqType);
+      }
+    }
+    list = list.filter((r) => matchesSearch(r, ['title', 'description', 'category', 'relatedExperiment'], params.search));
     const data = list.map((r) => ({ ...r, uploadedBy: populateUserBrief(db, r.uploadedBy) }));
     return makeResponse(config, 200, { success: true, count: data.length, total: data.length, data });
   }
